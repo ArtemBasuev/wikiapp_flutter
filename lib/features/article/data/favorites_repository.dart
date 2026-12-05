@@ -22,7 +22,8 @@ final class FavoritesRepository implements IFavoritesRepository {
   Future<ExportResult> export(List<ArticleModel> items) {
     final lines = [
       'id,title,url',
-      for (final item in items) '${item.id},"${item.title}",${item.url}',
+      for (final item in items)
+        '${item.id},"${item.title.replaceAll('"', '""')}",${item.url}',
     ];
     return exportTextFile(_fileName, '${lines.join('\n')}\n');
   }

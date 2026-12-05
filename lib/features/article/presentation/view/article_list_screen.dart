@@ -107,7 +107,10 @@ class _ArticleListState extends State<_ArticleList> {
       itemCount: state.items.length + (showFooter ? 1 : 0),
       separatorBuilder: (_, _) => const SizedBox(height: 12),
       itemBuilder: (context, index) => index < state.items.length
-          ? ArticleCard(article: state.items[index])
+          ? ArticleCard(
+              article: state.items[index],
+              onTap: () => context.go(AppRoutes.detail(state.items[index].id)),
+            )
           : _Footer(state: state),
     );
   }
