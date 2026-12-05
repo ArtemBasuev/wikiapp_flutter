@@ -8,21 +8,22 @@ import 'package:wikiapp_flutter/features/article/presentation/view/widgets/card_
 import 'package:wikiapp_flutter/features/article/presentation/view/widgets/category_row.dart';
 
 class ArticleCard extends StatelessWidget {
-  const ArticleCard({super.key, required this.article});
+  const ArticleCard({super.key, required this.article, this.onTap});
 
   final ArticleModel article;
+
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return CardSurface(
-      onTap: () => context.push(AppRoutes.detail(article.id)),
+      onTap: onTap ?? () => context.push(AppRoutes.detail(article.id)),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const ArticleImage(size: 56),
           const SizedBox(width: 16),
-          // Expanded: текстовой колонке достаётся вся оставшаяся ширина.
           Expanded(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
